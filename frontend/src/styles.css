@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-[#f6f8f5] text-[#182820] antialiased;
+    font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
+  }
+
+  button, a {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600;
+  }
+
+  button:enabled {
+    @apply cursor-pointer;
+  }
+
+  dialog {
+    @apply fixed inset-0 m-auto max-h-[calc(100%-2rem)] w-[min(100%-2rem,30rem)] overflow-auto rounded-2xl bg-white text-[#182820] shadow-2xl;
+  }
+
+  dialog::backdrop {
+    @apply bg-[#10231c]/55;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-[#dce5df] bg-white shadow-[0_1px_2px_#18282008];
+  }
+
+  .button {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-transparent px-3.5 py-2 text-sm font-semibold transition-colors disabled:opacity-60;
+  }
+
+  .primary {
+    @apply bg-[#176342] text-white hover:bg-[#124e35];
+  }
+
+  .secondary {
+    @apply border-[#dce5df] bg-white text-[#243c31] hover:bg-[#edf3ee];
+  }
+
+  .danger {
+    @apply bg-red-700 text-white hover:bg-red-800;
+  }
+
+  .icon-button {
+    @apply inline-grid size-9 shrink-0 place-items-center rounded-lg text-slate-600 transition-colors hover:bg-[#edf3ee] hover:text-[#182820] disabled:opacity-60;
+  }
+
+  .nav-button {
+    @apply flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-[#c5d7ce] hover:bg-white/10 hover:text-white;
+  }
+
+  .nav-button.selected {
+    @apply bg-[#254538] text-white;
+  }
+
+  .field {
+    @apply block text-sm font-semibold;
+  }
+
+  .field input, .search {
+    @apply block min-h-10 w-full rounded-lg border border-[#dce5df] bg-white px-3 py-2 text-sm font-normal text-[#182820] focus:border-emerald-600 focus:outline-emerald-600;
+  }
+
+  .field input {
+    @apply mt-1.5;
+  }
+
+  .field input[type="file"] {
+    @apply file:mr-3 file:font-semibold;
+  }
+
+  .search {
+    @apply pl-9;
+  }
+
+  .notice {
+    @apply flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800;
+  }
+
+  .catalog {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .catalog th {
+    @apply border-y border-[#e4ebe6] bg-[#f6f8f6] px-4 py-3 text-xs font-semibold whitespace-nowrap text-slate-600;
+  }
+
+  .catalog td {
+    @apply border-b border-[#e4ebe6] px-4 py-3.5 text-slate-700;
+  }
+
+  .catalog tbody tr:hover {
+    @apply bg-[#fafcfb];
+  }
+
+  .catalog tr:last-child td {
+    @apply border-b-0;
+  }
+}
